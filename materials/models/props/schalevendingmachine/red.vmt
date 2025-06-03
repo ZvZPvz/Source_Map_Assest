@@ -1,0 +1,13 @@
+"vertexlitgeneric"
+{
+	"$basetexture" "phoenix_storms/red"
+	"$surfaceprop" "metal"
+	//"$bumpmap" "phoenix_storms/tire_bump"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[ .2 .2 .2 ]"
+	//"$envmapmask" "models/props_combine/combine_binocular01_mask"
+	"$selfillum" 0
+	"$halflambert" 1
+}
+
+
