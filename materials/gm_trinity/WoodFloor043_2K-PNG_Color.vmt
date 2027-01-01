@@ -1,0 +1,8 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "gm_trinity/WoodFloor043_2K-PNG_Color"
+	"$bumpmap" "gm_trinity/WoodFloor043_2K-PNG_NormalDX"
+	"$surfaceprop" "wood"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.11 0.09 0.07]"
+}

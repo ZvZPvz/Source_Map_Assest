@@ -1,0 +1,9 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "gm_trinity/Wood051_2K-PNG_Color"
+	"$bumpmap" "gm_trinity/Wood051_2K-PNG_NormalDX"
+	"$surfaceprop" "wood"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.08 0.07 0.05]"
+	"$model" "1"
+}

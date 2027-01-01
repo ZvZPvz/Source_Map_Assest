@@ -1,8 +1,6 @@
-"LightmappedGeneric"
+"VertexLitGeneric"
 {
-	"$basetexture" "gm_millenium/Metal032_2K-PNG_Color"
-	"$bumpmap" "gm_millenium/Metal032_2K-PNG_NormalDX"
-	"$envmap" "env_cubemap"
-	"$envmaptint" "[0.3 0.3 0.3]"
-	"$surfaceprop" "Metal"
+	"$basetexture"		"gm_millenium/Metal032_2K-PNG_Color"
+	"$envmap"		"env_cubemap"
+	"$envmaptint"		"[0.3 0.3 0.3]"
 }

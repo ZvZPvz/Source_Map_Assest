@@ -1,0 +1,16 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "gm_trinity/Travertine009_2K-PNG_Color"
+	"$bumpmap" "gm_trinity/Travertine009_2K-PNG_NormalDX"
+	"$surfaceprop" "rock"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.08 0.08 0.08]"
+	"$phong" "1"
+	"$phongexponent" "24"
+	"$phongboost" "1.1"
+	"$phongfresnelranges" "[0.15 0.5 1.0]"
+	"$rimlight" "1"
+	"$rimlightexponent" "5"
+	"$rimlightboost" "0.4"
+	"$model" "1"
+}

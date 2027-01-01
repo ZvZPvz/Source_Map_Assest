@@ -1,0 +1,9 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "gm_trinity/Plastic013A_2K-PNG_Color"
+	"$bumpmap" "gm_trinity/Plastic013A_2K-PNG_NormalDX"
+	"$color" "{74 108 138}"
+	"$surfaceprop" "glass"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.40 0.46 0.55]"
+}

@@ -1,0 +1,9 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "gm_trinity/Tiles028_2K-PNG_Color"
+	"$bumpmap" "gm_trinity/Tiles028_2K-PNG_NormalDX"
+	"$surfaceprop" "rock"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.08 0.08 0.07]"
+	"$model" "1"
+}

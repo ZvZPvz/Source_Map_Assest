@@ -1,0 +1,16 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "gm_trinity/Metal048A_2K-PNG_Color"
+	"$bumpmap" "gm_trinity/Metal048A_2K-PNG_NormalDX"
+	"$surfaceprop" "metal"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.30 0.24 0.12]"
+	"$phong" "1"
+	"$phongexponent" "36"
+	"$phongboost" "3.2"
+	"$phongfresnelranges" "[0.3 0.7 1.0]"
+	"$rimlight" "1"
+	"$rimlightexponent" "4"
+	"$rimlightboost" "0.9"
+	"$model" "1"
+}

@@ -1,0 +1,8 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "gm_trinity/Marble012_2K-PNG_Color"
+	"$bumpmap" "gm_trinity/Marble012_2K-PNG_NormalDX"
+	"$surfaceprop" "tile"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.18 0.18 0.18]"
+}

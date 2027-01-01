@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "gm_trinity/Plastic013A_2K-PNG_Color"
+	"$color" "{240 184 242}"
+	"$surfaceprop" "glass"
+	"$model" "0"
+}

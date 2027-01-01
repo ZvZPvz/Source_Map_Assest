@@ -6,29 +6,7 @@ if file.Exists("autorun/server/nadmod_pp.lua", "LUA") then
     nadmod = true
 end
 
-if nadmod then
-	function NADMOD.GetPropOwner(ent)
-		local propData = NADMOD.Props[ent:EntIndex()]
-		if propData then
-			if propData.SteamID == "W" or propData.SteamID == "O" then
-				return nil
-			end
-			return player.GetBySteamID(propData.SteamID)
-		end
-		return nil
-	end
-end
-
-util.AddNetworkString("zh")
 util.AddNetworkString("train_color")
-
-net.Receive( "zh", function( len, ply )
-    if net.ReadBool() then
-        ply.IsZh = true
-    else
-        ply.IsZh = false
-    end
-end)
 
 local SpClasses = {     --允许进入研讨会人员
     "yuuka",
@@ -141,6 +119,18 @@ function gm_millenium_preload()
             ent:Remove()
         end 
     end
+	if nadmod then
+		function NADMOD.GetPropOwner(ent)
+			local propData = NADMOD.Props[ent:EntIndex()]
+			if propData then
+				if propData.SteamID == "W" or propData.SteamID == "O" then
+					return nil
+				end
+				return player.GetBySteamID(propData.SteamID)
+			end
+			return nil
+		end
+	end
 end
 
 hook.Add("PreCleanupMap", "gm_millenium_preClean", function()
@@ -227,7 +217,7 @@ local function doFunnyCombineBall(ent)
                         local ownerPos = owner:GetPos()
                         local ballPos = v:GetPos()
                         local direction = (ownerPos - ballPos):GetNormalized()
-                        local speed = 100
+                        local speed = 10000
                         local velocity = direction * speed
                         yuukaball:SetColor(Color(math.random(0, 255), math.random(0, 255), math.random(0, 255)))
                         v:GetPhysicsObject():SetVelocity(velocity)
@@ -237,9 +227,7 @@ local function doFunnyCombineBall(ent)
                         timer.Create("CheckYuukaClipCollision", 0.1, 0, function()
                             if IsValid(v) and IsValid(owner) then
                                 if owner:GetPos():Distance(v:GetPos()) <= 200 then
-                                    if owner:IsPlayer() then
-                                        owner:SendLua("EmitSound('funking_time.mp3', LocalPlayer():GetPos(), -1)")
-                                    end
+                                    owner:SendLua("EmitSound('funking_time.mp3', LocalPlayer():GetPos(), -1)")
                                     owner:Dissolve()
                                     timer.Remove("CheckYuukaClipCollision")
                                 end
@@ -276,6 +264,10 @@ local function processEntities(entities)
             ent:Fire("becomeragdoll")
             return
         end
+        if ent:GetClass() == "npc_strider" then
+            ent:Fire("break")
+            return
+        end
 			
         if not ent:IsPlayer() then
             ent:SetMoveType(6)                                         --设置移动类型为6（物理）
@@ -283,21 +275,20 @@ local function processEntities(entities)
             local health = ent:Health()                                --定义Health为获取实体的生命值
             local phys = ent:GetPhysicsObject()                        --定义phys为获取实体的物理对象
 
-            if health > 0 then
-                local tmphealth = ent:Health()
-                local dmgInfo = DamageInfo()
-                dmgInfo:SetAttacker(train)                             --设置伤害发起者为train
-                dmgInfo:SetInflictor(train)                            --设置加害者为train
-                dmgInfo:SetDamage(2400000)                             --2400000伤害
-                dmgInfo:SetDamageType(DMG_CRUSH + DMG_DIRECT)
-                ent:TakeDamageInfo(dmgInfo)                            --造成伤害
-                print("Damaging!!!")
-                if ent:Health() == tmphealth then
+            local tmphealth = ent:Health()
+            local dmgInfo = DamageInfo()
+            dmgInfo:SetAttacker(train)                             --设置伤害发起者为train
+            dmgInfo:SetInflictor(train)                            --设置加害者为train
+            dmgInfo:SetDamage(2400000)                             --2400000伤害
+            dmgInfo:SetDamageType(DMG_CRUSH + DMG_MISSILEDEFENSE + DMG_DIRECT)
+            ent:TakeDamageInfo(dmgInfo)                            --造成伤害
+            print("Damaging!!!")
+            timer.Simple(0.1, function()
+                if IsValid(ent) and ent:Health() == tmphealth then
                     print(string.format("%s has god mode, frocing takedamage!!", ent))
-                    ent:SetHealth(ent:Health() - info:GetDamage())
+                    ent:SetHealth(ent:Health() - dmgInfo:GetDamage())
                 end
-                return
-            end
+            end)
 
             if ent.Type == "nextbot" or ent:IsNextBot() then
                 local effectdata = EffectData()
@@ -315,14 +306,15 @@ local function processEntities(entities)
             end
 
             if IsValid(phys) and ent:GetClass() != "npc_combinedropship" and ent:GetClass() != "prop_combine_ball" then     --如果存在物理对象
-                phys:SetVelocity(train:GetBaseVelocity() * 2000)
-                phys:AddVelocity(train:GetVelocity() + phys:GetVelocity() * 100)
+                phys:SetVelocity(train:GetVelocity() + phys:GetVelocity() * 3)
                 phys:SetAngleVelocity(train:GetPhysicsObject():GetAngleVelocity() * 2000)
                 phys:AddAngleVelocity(phys:GetAngleVelocity() * 100)
-                phys:SetAngles(train:GetAngles() * math.Rand(1, 2))
-                phys:SetAngles(train:GetAngles() + phys:GetAngles() * math.Rand(0.01, 0.1))     --添加作用和角作用力
+                phys:SetAngles(train:GetAngles() + phys:GetAngles() * math.Rand(-10, -10))     --添加作用和角作用力
                 print("Pushing!!!")
-                return
+            elseif ent:GetMoveType() == MOVETYPE_FLY or ent:GetMoveType() == MOVETYPE_FLYGRAVITY or ent:IsPlayer() then
+                ent:AddVelocity(train:GetVelocity() + phys:GetVelocity() * 3)
+                ent:SetAngles(train:GetAngles() + phys:GetAngles() * math.Rand(-10, -10))     --添加作用和角作用力
+                print("Pushing!!!")
             end
 
             if ent:GetClass() == "move_rope" or "keyframe_rope" then                       --如果实体的类别是move_rope或keyframe_rope
@@ -345,11 +337,15 @@ local function processEntities(entities)
                 dmgInfo:SetAttacker(train)                             --设置伤害发起者为train
                 dmgInfo:SetInflictor(train)                            --设置加害者为train
                 dmgInfo:SetDamage(2400000)                             --2400000伤害
-                dmgInfo:SetDamageType(DMG_CRUSH + DMG_DIRECT)
+                dmgInfo:SetDamageType(DMG_CRUSH + DMG_MISSILEDEFENSE + DMG_DIRECT)
                 ent:TakeDamageInfo(dmgInfo)                                                       --杀死玩家
-                if ent:Alive() then ent:Kill() end
+                timer.Simple(0.1, function()
+                    if ent:Alive() then
+                        ent:Kill()
+                    end
+                end)
                 ent:ScreenFade(SCREENFADE.STAYOUT, Color(255, 0, 0, 255), 0, 0)     --设置屏幕rgb效果为 255 0 0 255
-                ent:GetRagdollEntity():SetVelocity(train:GetAbsVelocity() * ent:GetBaseVelocity())
+                ent:GetRagdollEntity():SetVelocity(train:GetVelocity() * ent:GetVelocity())
                 print("Killing!!!")
 
                 return
@@ -372,8 +368,10 @@ hook.Add("AcceptInput", "gm_millenium_IO", function( ent, name, activator, calle
         local train = ents.FindByName("train")[1]
         if data == 1 then
             if IsValid(trainref) then trainref:SetColor(Color(0,0,0)) end
-            if activator.IsZh then
+            if activator:GetInfo("gmod_language") == "zh-CN" then
                 activator:PrintMessage(HUD_PRINTTALK, "列车现在已经安全地移除了")
+            elseif activator:GetInfo("gmod_language") == "zh-TW" then
+                activator:PrintMessage(HUD_PRINTTALK, "列車而家已經安全嘅移除咗喇")
             else
                 activator:PrintMessage(HUD_PRINTTALK, "The train is now safety removed")
             end
@@ -386,7 +384,7 @@ hook.Add("AcceptInput", "gm_millenium_IO", function( ent, name, activator, calle
             end
         elseif data == 2 then
             if IsValid(trainref) then trainref:SetColor(Color(255,255,255)) end
-            if activator.IsZh then
+            if activator:GetInfo("gmod_language") == "zh-CN" or activator:GetInfo("gmod_language") == "zh-TW" then
                 activator:PrintMessage(HUD_PRINTTALK, "列车已重新生成")
             else
                 activator:PrintMessage(HUD_PRINTTALK, "Train has respawned")
@@ -443,7 +441,6 @@ hook.Add("OnTrainFuck", "TrainHurter", function()       --当触发列车撞击�
             util.Effect("Sparks", effectdata)
 
             constraint.RemoveAll(ent)                                 --清除所有约束
-            constraint.NoCollide(ent, ent)                            --为实体和实体之间添加无碰撞约束
             for _, train in ipairs(TrainPart) do
                 --print(ent:GetName())
                 constraint.NoCollide(ent, train)
@@ -451,7 +448,7 @@ hook.Add("OnTrainFuck", "TrainHurter", function()       --当触发列车撞击�
             local solid = ent:GetSolid()
 
             --ent:SetSolid(0)
-            timer.Simple(0.5, function() if IsValid(ent) then constraint.RemoveAll(ent) ent:SetSolid(solid) end end) --0.1秒后再次清除所有约束
+            timer.Simple(0.1, function() if IsValid(ent) then constraint.RemoveAll(ent) ent:SetSolid(solid) end end) --0.1秒后再次清除所有约束
         end
 
         local mins = triggerArea:LocalToWorld(triggerArea:OBBMins())
@@ -639,8 +636,10 @@ hook.Add( "CanDrive", "CanDriveTrain", function( ply, ent )
             if playerModelAndNameHaveMatchingString(ply, pattern) and not ply.AuthSiminar then
                 return true
             else
-                if ply.IsZh then
+                if ply:GetInfo("gmod_language") == "zh-CN" then
                     ply:PrintMessage(HUD_PRINTTALK, "有基沃托斯驾驶证吗？")
+                elseif ply:GetInfo("gmod_language") == "zh-TW" then
+                    ply:PrintMessage(HUD_PRINTTALK, "屌你有冇奇普托斯駕照㗎？")
                 else
                     ply:PrintMessage(HUD_PRINTTALK, "did u have driver's license of Kivotos?")
                 end
@@ -653,8 +652,10 @@ end)
 hook.Add( "CanTool", "CanToolTrain", function( ply, tr, toolname, tool, button )
 	local target = tr.Entity
     if IsValid(target) and IsTrainPart(target) then
-        if ply.IsZh then
+        if ply:GetInfo("gmod_language") == "zh-CN" then
             ply:PrintMessage(HUD_PRINTTALK, "普通的工具枪无法操作高贵的千禧年列车")
+        elseif ply:GetInfo("gmod_language") == "zh-TW" then
+            ply:PrintMessage(HUD_PRINTTALK, "廢春工具枪仲想鬱我部千禧年列車")
         else
             ply:PrintMessage(HUD_PRINTTALK, "normal tools gun can not control noble millennium train")
         end
@@ -666,22 +667,28 @@ hook.Add( "CanProperty", "CanPropertyTrain", function( ply, property, ent )
 	local target = ent
     if IsValid(target) and IsTrainPart(target) then
         if property != "drive" and property != "remover" and property != "collision" then
-            if ply.IsZh then
+            if ply:GetInfo("gmod_language") == "zh-CN" then
                 ply:PrintMessage(HUD_PRINTTALK, "你无法操作神秘的崇高属性")
+            elseif ply:GetInfo("gmod_language") == "zh-TW" then
+                ply:PrintMessage(HUD_PRINTTALK, "你操作唔到神秘嘅崇高屬性")
             else
                 ply:PrintMessage(HUD_PRINTTALK, "You can not control the property of the Mystic")
             end
             return false
         elseif property == "remover" then
-            if ply.IsZh then
-                ply:PrintMessage(HUD_PRINTTALK, "千禧年列车的列车是无敌")
+            if ply:GetInfo("gmod_language") == "zh-CN" then
+                ply:PrintMessage(HUD_PRINTTALK, "千禧年列车的列车是无敌的")
+            elseif ply:GetInfo("gmod_language") == "zh-TW" then
+                ply:PrintMessage(HUD_PRINTTALK, "千禧年嘅列車係無敵嘅")
             else
                 ply:PrintMessage(HUD_PRINTTALK, "millennium's train is invisible")
             end
             return false
         elseif property == "collision" then
-            if ply.IsZh then
+            if ply:GetInfo("gmod_language") == "zh-CN" then
                 ply:PrintMessage(HUD_PRINTTALK, "你没有力量使神秘的实体面反转")
+            elseif ply:GetInfo("gmod_language") == "zh-TW" then
+                ply:PrintMessage(HUD_PRINTTALK, "你冇計反轉神秘嘅實體面")
             else
                 ply:PrintMessage(HUD_PRINTTALK, "You didn't have power to reverse the substance of Mystic")
             end
@@ -779,7 +786,7 @@ hook.Add("EntityTakeDamage", "TrainRecDamage", function(target, info)
     TrainArmor = InfoArmor
 
     info:SetAttacker(train)
-    info:SetDamageType(DMG_CRUSH + DMG_DIRECT + info:GetDamageType())
+    info:SetDamageType(DMG_CRUSH + DMG_DIRECT + DMG_MISSILEDEFENSE + info:GetDamageType())
     info:ScaleDamage(dmgscale)
     info:SetDamageForce(info:GetDamageForce() * 100)
     info:SetReportedPosition(target:GetPos())
@@ -825,25 +832,29 @@ hook.Add("EntityTakeDamage", "TrainRecDamage", function(target, info)
 		elseif attacker:IsNPC() then
 			tmphealth = attacker:Health()
             info:SetDamageForce(info:GetDamageForce() * dmgscale)
-			info:SetDamageType(info:GetDamageType() + DMG_CRUSH + DMG_AIRBOAT)
+			info:SetDamageType(info:GetDamageType() + DMG_CRUSH + DMG_MISSILEDEFENSE + DMG_AIRBOAT + DMG_DIRECT) 
 			attacker:TakePhysicsDamage(info)
 			attacker:TakeDamageInfo(info)
-			if attacker:Health() == tmphealth then
-				print("attacker has god mode, frocing takedamage!!")
-				attacker:SetHealth(attacker:Health() - info:GetDamage())
-			end
+            timer.Simple(0.1, function()
+                if IsValid(attacker) and attacker:Health() == tmphealth then
+                    print("attacker has god mode, frocing takedamage!!")
+                    attacker:SetHealth(attacker:Health() - info:GetDamage())
+                end
+            end)
         else
 			tmphealth = attacker:Health()
 			info:SetInflictor(target)
-			info:SetDamageType(info:GetDamageType() + DMG_CRUSH + DMG_BLAST + DMG_AIRBOAT + DMG_DIRECT)
+			info:SetDamageType(info:GetDamageType() + DMG_CRUSH + DMG_MISSILEDEFENSE + DMG_AIRBOAT + DMG_DIRECT) 
 
 			attacker:SetVelocity(attacker:GetVelocity() + info:GetDamageForce())
 			attacker:TakePhysicsDamage(info)
 			attacker:TakeDamageInfo(info)
-			if attacker:Health() == tmphealth then
-				print("attacker has god mode, frocing takedamage!!")
-				attacker:SetHealth(attacker:Health() - info:GetDamage())
-			end
+            timer.Simple(0.1, function()
+                if IsValid(attacker) and attacker:Health() == tmphealth then
+                    print("attacker has god mode, frocing takedamage!!")
+                    attacker:SetHealth(attacker:Health() - info:GetDamage())
+                end
+            end)
 			--print(attacker:Health())
 		end
 	end

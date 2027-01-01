@@ -1,0 +1,32 @@
+# Binary textures (too large; recoverable from .vmt filenames)
+*.vtf
+
+# Local build scripts & sync config (kept out of asset repo)
+/scripts/
+/sync_config.json
+*.py
+
+# Compiled maps & Hammer compile intermediates / backups
+*.bsp
+*.bsp.backup
+*.vmx
+*.vmf_autosave
+*.prt
+*.log
+*.lin
+*.nav
+*.bak
+*.raw
+*.tmp
+*.mdmp
+*.tga
+*.gma
+
+# Large audio
+*.wav
+*.mp3
+*.ogg
+
+# Python cache
+__pycache__/
+*.pyc

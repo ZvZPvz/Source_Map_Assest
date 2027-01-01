@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "gm_trinity/Plastic013A_2K-PNG_Color"
+	"$bumpmap" "gm_trinity/Plastic013A_2K-PNG_NormalDX"
+	"$color2" "{148 188 214}"
+	"$surfaceprop" "glass"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.45 0.50 0.55]"
+	"$model" "1"
+}

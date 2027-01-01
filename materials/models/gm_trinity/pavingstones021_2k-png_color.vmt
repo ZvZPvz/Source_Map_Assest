@@ -1,0 +1,9 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "gm_trinity/PavingStones021_2K-PNG_Color"
+	"$bumpmap" "gm_trinity/PavingStones021_2K-PNG_NormalDX"
+	"$surfaceprop" "rock"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.06 0.06 0.05]"
+	"$model" "1"
+}

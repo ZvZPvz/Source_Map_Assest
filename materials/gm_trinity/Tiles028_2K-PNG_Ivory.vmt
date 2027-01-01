@@ -1,0 +1,9 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "gm_trinity/Tiles028_2K-PNG_Color"
+	"$bumpmap" "gm_trinity/Tiles028_2K-PNG_NormalDX"
+	"$color" "{252 246 235}"
+	"$surfaceprop" "rock"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.07 0.07 0.07]"
+}

@@ -1,0 +1,46 @@
+"Water"
+{
+	"$abovewater" "1"
+	"%compilewater" "1"
+	"$forceexpensive" "1"
+	"$reflectentities" "1"
+	"$envmap" "env_cubemap"
+	"%tooltexture" "nature/water_frame01_normal"
+	"$refracttexture" "_rt_WaterRefraction"
+	"$refractamount" "0.85"
+	"$refracttint" "[0.84 0.94 1.0]"
+
+	"$reflecttexture" "_rt_WaterReflection"
+	"$reflectamount" "0.95"
+	"$reflecttint" "[0.92 0.97 1.0]"
+
+	"$scale" "[1 1]"
+
+	"$bumpmap" "nature/water_coast01_dudv"
+	"$normalmap" "ba/ba_water_normal"
+
+	"$surfaceprop" "water"
+	"$bottommaterial" "gm_construct/water_beneath"
+	"$bumpframe" "0"
+
+	"$fogenable" "1"
+	"$fogcolor" "{82 148 188}"
+	"$fogstart" "0"
+	"$fogend" "360.00"
+
+	"$scroll1" "[.008 .009 .02]"
+	"$scroll2" "[-.012 .011 .015]"
+
+	"Proxies"
+	{
+		"TextureScroll"
+		{
+			"texturescrollvar" "$bumptransform"
+			"texturescrollrate" ".04"
+			"texturescrollangle" "35.00"
+		}
+		"WaterLOD"
+		{
+		}
+	}
+}

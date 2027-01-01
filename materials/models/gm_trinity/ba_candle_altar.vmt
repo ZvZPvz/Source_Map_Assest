@@ -1,0 +1,12 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/gm_trinity/ba_candle_altar"
+	"$surfaceprop" "rock"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.06 0.06 0.06]"
+	"$phong" "1"
+	"$phongexponent" "24"
+	"$phongboost" "1.8"
+	"$phongfresnelranges" "[0.2 0.6 1.0]"
+	"$model" "1"
+}
