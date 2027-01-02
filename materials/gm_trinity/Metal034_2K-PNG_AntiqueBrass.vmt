@@ -1,0 +1,9 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "gm_trinity/Metal034_2K-PNG_Color"
+	"$bumpmap" "gm_trinity/Metal034_2K-PNG_NormalDX"
+	"$color" "{206 180 128}"
+	"$surfaceprop" "metal"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.14 0.12 0.07]"
+}

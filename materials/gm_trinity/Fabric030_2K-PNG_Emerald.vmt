@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "gm_trinity/Fabric030_2K-PNG_Color"
+	"$bumpmap" "gm_trinity/Fabric030_2K-PNG_NormalDX"
+	"$color" "{74 138 112}"
+	"$surfaceprop" "carpet"
+}

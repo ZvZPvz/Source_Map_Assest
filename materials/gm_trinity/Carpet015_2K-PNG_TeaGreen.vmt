@@ -2,6 +2,6 @@
 {
 	"$basetexture" "gm_trinity/Carpet015_2K-PNG_Color"
 	"$bumpmap" "gm_trinity/Carpet015_2K-PNG_NormalDX"
-	"$color" "{92 162 128}"
+	"$color" "{74 134 114}"
 	"$surfaceprop" "carpet"
 }
